@@ -29,3 +29,7 @@ script/versiones2.sh text eol=lf
 devel/install-dev-env text eol=lf
 devel/pg-env.sh text eol=lf
 devel/run-sql text eol=lf
+
+nix/start-dev-instance text eol=lf
+nix/flake.lock text eol=lf
+nix/flake.nix text eol=lf
