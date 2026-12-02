@@ -59,7 +59,7 @@ async function backupDatabase(engine, dbName, backupDir) {
         '-f', dumpFilePath,
         dbName
     ];
-      
+
     return new Promise((resolve, reject) => {
         if (!tieneEntradaPgpass({
             host: engine.host,
@@ -80,7 +80,7 @@ async function backupDatabase(engine, dbName, backupDir) {
         dumpProcess.stderr.on('data', (data) => {
             stderr += data.toString();
         });
-        
+
         dumpProcess.on('exit', (code) => {
             if (code === 0) {
                 console.log(`Backup de la base de datos ${dbName} completado`);
@@ -138,14 +138,14 @@ async function main() {
     try {
         const backupListPath = path.resolve(__dirname, './local-databases_to_backup.txt');
         const backupDirBase = path.resolve(__dirname, './local-backups/');
-        
+
         if (!fs.existsSync(backupListPath)) {
             throw new Error('El archivo de lista de backups no existe.');
         }
 
         const fileContent = fs.readFileSync(backupListPath, 'utf8');
         const lines = fileContent.split('\n').filter(line => line.trim());
-        
+
         const feedbackFile = path.resolve(__dirname, 'local-backup_feedback.txt');
         await clearOrCreateFeedbackFile(feedbackFile);
 

@@ -146,8 +146,8 @@ async function main() {
 
   try {
     const dumpFilePath = await backupDatabase({
-      host: envChoice.host,          
-      port: envChoice.port,          
+      host: envChoice.host,
+      port: envChoice.port,
       user: localConfig.usuario_backup,
       dbName,
       rutaPgDump: localConfig.ruta_pg_dump,

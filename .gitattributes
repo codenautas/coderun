@@ -1,0 +1,31 @@
+# Normalize to LF in the repo on commit; check out with the OS-native EOL.
+* text=auto
+
+script/backup-bp-db.sh text eol=lf
+script/clone-simple-env.sh text eol=lf
+script/deploy-inst-ci.sh text eol=lf
+script/deploy-inst-client.sh text eol=lf
+script/deploy-inst.sh text eol=lf
+script/deploy-siehphp.sh text eol=lf
+script/generate-all-inst.sh text eol=lf
+script/generate-caddy-inst.sh text eol=lf
+script/generate-inst-client.sh text eol=lf
+script/generate-nginx-inst-client.sh text eol=lf
+script/generate-nginx-inst.sh text eol=lf
+script/generate-service-inst.sh text eol=lf
+script/muleto-db-repopulate.sh text eol=lf
+script/node-servicios.sh text eol=lf
+script/php-parche-seguridad.sh text eol=lf
+script/prepare-inst-client.sh text eol=lf
+script/prepare-inst.sh text eol=lf
+script/pull-siehphp.sh text eol=lf
+script/regenerate-passwords.sh text eol=lf
+script/revisar-versiones.sh text eol=lf
+script/run-app.sh text eol=lf
+script/versiones-comun.sh text eol=lf
+script/versiones.sh text eol=lf
+script/versiones2.sh text eol=lf
+
+devel/install-dev-env text eol=lf
+devel/pg-env.sh text eol=lf
+devel/run-sql text eol=lf

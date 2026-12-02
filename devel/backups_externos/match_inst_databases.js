@@ -46,9 +46,9 @@ async function getEnginesToBackup() {
 async function getDatabasesFromInstrumentacion(engine) {
     try {
         const res = await instrumentacionDBClient.query(
-            `SELECT database 
+            `SELECT database
             FROM instrumentacion.databases db
-            WHERE db.servidor = $1 AND db.port = $2 
+            WHERE db.servidor = $1 AND db.port = $2
             AND db.database !~ 'test|prueba|muleto|template|postgres|bkp|bak|capa|old|hasta';`,
             [engine.servidor, engine.puerto]
         );
@@ -71,17 +71,17 @@ async function getDatabasesFromEngine(engine) {
     try {
         await engineClient.connect();
         const query = `
-            SELECT datname FROM pg_database 
-            WHERE datname NOT LIKE '%test%' 
-            AND datname NOT LIKE '%prueba%' 
-            AND datname NOT LIKE '%muleto%' 
-            AND datname NOT LIKE '%template%' 
-            AND datname NOT LIKE '%postgres%' 
-            AND datname NOT LIKE '%bkp%' 
-            AND datname NOT LIKE '%bak%' 
-            AND datname NOT LIKE '%capa%' 
-            AND datname NOT LIKE '%old%' 
-            AND datname NOT LIKE '%hasta%' 
+            SELECT datname FROM pg_database
+            WHERE datname NOT LIKE '%test%'
+            AND datname NOT LIKE '%prueba%'
+            AND datname NOT LIKE '%muleto%'
+            AND datname NOT LIKE '%template%'
+            AND datname NOT LIKE '%postgres%'
+            AND datname NOT LIKE '%bkp%'
+            AND datname NOT LIKE '%bak%'
+            AND datname NOT LIKE '%capa%'
+            AND datname NOT LIKE '%old%'
+            AND datname NOT LIKE '%hasta%'
             ORDER BY 1;
         `;
         const res = await engineClient.query(query);

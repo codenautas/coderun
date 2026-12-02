@@ -31,7 +31,7 @@ function cambioParametro(variableName, value) {
 
 function tomarValorDelInput(input) {
     if (input.disalbed) {
-        
+
     }
     var value = input.disabled ? null : input.type == "checkbox" ? input.checked : (input.value || null)
     var variableName = input.getAttribute("bp-parametro");
@@ -72,7 +72,7 @@ function interpolarParametros(element){
         return newNodes;
     } else {
         var code = []
-        element.childNodes.forEach( 
+        element.childNodes.forEach(
             /** @param {HTMLElement|Text} e */
             function(e) {
                 code.push(...interpolarParametros(e));
@@ -101,7 +101,7 @@ function interpolarTextos(element){
         return newNodes;
     } else {
         var code = []
-        element.childNodes.forEach( 
+        element.childNodes.forEach(
             /** @param {HTMLElement|Text} e */
             function(e) {
                 code.push(...interpolarTextos(e));
@@ -144,7 +144,7 @@ function preprocesarContenido() {
     })
     setInterval(() => cambioParametro("ultimos_minutos", new Date(new Date().getTime() - 300000 - new Date().getTimezoneOffset()*60000).toISOString().replace(/T|\..*$/g," ").trim()), 1000)
     paramElements.forEach(function (element) {
-        tomarValorDelInput(element);        
+        tomarValorDelInput(element);
     });
 }
 

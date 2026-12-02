@@ -47,7 +47,7 @@ else
     db_port=${db_port:-5432}
     db_host_port_section=""
     db_host_port_section+=$'\n'
-    db_host_port_section+="  host: $db_host" 
+    db_host_port_section+="  host: $db_host"
     db_host_port_section+=$'\n'
     db_host_port_section+="  port: $db_port"
 YAML

@@ -20,6 +20,6 @@ conf de la tarea programada:
 - iniciar en (opc): C:\dev\github\coderun\devel\backups_externos (o path absoluto que corresponda)
 - tildar checkbox "Ejecutar tanto si el usuario inició sesión como si no"
 
-de vez en cuando acceder a 
+de vez en cuando acceder a
 https://pro.estadisticaciudad.gob.ar/inst/menu#i=servicios,backups_externos
 para chequear que los backups se estén realizando

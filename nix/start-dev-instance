@@ -1,0 +1,32 @@
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+  echo "Se esperaba el nombre del repositorio y, opcionalmente, el nombre local de la instancia"
+  exit 1
+fi
+repo=$1
+instance=${2:-$1}
+repo_url="https://github.com/codenautas/$repo"
+
+if docker volume inspect "$instance" > /dev/null 2>&1; then
+  echo "Ya existe el volumen $instance: la instancia ya fue creada"
+  exit 1
+fi
+if docker container inspect "$instance" > /dev/null 2>&1; then
+  echo "Ya existe el contenedor $instance"
+  exit 1
+fi
+
+echo "Construyendo la imagen de desarrollo de $repo"
+image_path=$(nix build "github:codenautas/$repo#devImage" --no-link --print-out-paths)
+image=$(docker load < "$image_path" | sed -n 's/^Loaded image: //p')
+if [ -z "$image" ]; then
+  echo "No se pudo cargar en Docker la imagen construida en $image_path"
+  exit 1
+fi
+
+docker volume create "$instance" > /dev/null
+echo "Clonando $repo_url en el volumen $instance"
+docker run --rm -v "$instance:/workspace" "$image" git clone "$repo_url" /workspace
+echo "Instalando"
+docker run --rm -v "$instance:/workspace" "$image" bash -c 'install-dev-env && . pg-env.sh && pg_ctl stop'
+docker run -d --name "$instance" --restart unless-stopped -v "$instance:/workspace" "$image" > /dev/null
+echo "Instancia $instance creada"

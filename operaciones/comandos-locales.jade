@@ -1,16 +1,16 @@
 doctype html
 include ./motor.pug
-html 
+html
   head
     link(rel="stylesheet" href="./documentador-backend-plus.css")
     script(src="./documentador-backend-plus.js")
-  body 
+  body
     h1 Comandos locales durante el desarrollo en ambientes Windows
     +seccion.
       Preparación
     +texto.
       Antes de empezar hay que tener clonado https://github.com/codenautas/coderun y en el path la carpeta #[code coderun/devel]
-      (para poder ejecutar `run-sql.bat`). 
+      (para poder ejecutar `run-sql.bat`).
     +texto.
       Una alternativa es tener una carpeta #[code /bin] donde tener el archivo #[code local-path.bat]
       similar a https://github.com/codenautas/coderun/blob/master/devel/example-local-path.bat

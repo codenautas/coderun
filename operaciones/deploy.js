@@ -28,7 +28,7 @@ async function deployPug(filename){
 async function deployStylus(filename){
     const outfilename = `dist/${filename.replace(/\.(styl)$/,'')}.css`
     const rawContent = await fs.readFile(filename, 'utf8')
-    const content = await new Promise((resolve, reject) => { 
+    const content = await new Promise((resolve, reject) => {
         stylus.render(rawContent, {filename}, (err,content)=>{
             if (err) reject(err)
             else resolve(content);

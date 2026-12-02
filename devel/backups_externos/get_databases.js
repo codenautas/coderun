@@ -38,7 +38,7 @@ async function getEnginesToBackup() {
 
 async function getDatabases(engine) {
     try {
-        const getDBQuery = `SELECT * from vw_get_databases WHERE ip = $1 and port = $2 
+        const getDBQuery = `SELECT * from vw_get_databases WHERE ip = $1 and port = $2
                             AND database !~ 'muleto|template|postgres|bkp|bak|capa|old|hasta'`
         const res = await client.query(getDBQuery,[engine.host, engine.puerto]).fetchAll();
         // ###################################
@@ -65,7 +65,7 @@ async function writeDatabasesToFile() {
             }
         }
         writeStream.end();
-        
+
         console.log(`Lista de bases de datos guardada en ${backupListPath}`);
     } catch (err) {
         console.error('Error durante la generación de la lista de bases de datos:', err);
